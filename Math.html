@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Adventure with Maharjan and family Fun Learning Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            padding: 20px;
+            width: 95%;
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .header {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            text-shadow: 2px 2px 0 #ffe66d;
+            margin-bottom: 5px;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #1a535c;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Auth Section Styles */
+        .auth-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .auth-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            background: linear-gradient(145deg, #4ecdc4, #6ce5dd);
+            color: white;
+            box-shadow: 0 4px 0 #45b7af;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 #45b7af;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #1a535c;
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4ecdc4;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            padding: 12px 22px;
+            border: no ne;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #ff6b6b, #ff8e8e);
+            color: white;
+            box-shadow: 0 4px 0 #e55a5a;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(145deg, #4ecdc4, #6ce5dd);
+            color: white;
+            box-shadow: 0 4px 0 #45b7af;
+        }
+        
+        .btn-success {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            color: white;
+            box-shadow: 0 4px 0 #219653;
+        }
+        
+        .btn-info {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 0 #1c6ea4;
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+        }
+        
+        /* Game Styles */
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .category-btn {
+            background-color: #4ecdc4;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 16px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 0 #45b7af;
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 0 #45b7af;
+        }
+        
+        .category-btn.active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #45b7af;
+            background-color: #3bb4ac;
+        }
+        
+        .quiz-area {
+            margin: 15px 0;
+            background: #f7f9fc;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.08);
+        }
+        
+        .word-image {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #e6e6e6, #ffffff);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            border: 4px solid #ff6b6b;
+        }
+        
+        .reading-passage {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.5;
+            border-left: 4px solid #ff9f43;
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .option {
+            background: linear-gradient(145deg, #4ecdc4, #6ce5dd);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 0 #45b7af;
+            min-width: 120px;
+        }
+        
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 0 #45b7af;
+        }
+        
+        .option.correct {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            box-shadow: 0 3px 0 #219653;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            box-shadow: 0 3px 0 #a33225;
+        }
+        
+        .feedback {
+            height: 30px;
+            margin: 10px 0;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .correct {
+            color: #2ecc71;
+            animation: pop 0.5s;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+            animation: shake 0.5s;
+        }
+        
+        .score {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #1a535c;
+            font-weight: bold;
+        }
+        
+        .celebration {
+            position: absolute;
+            font-size: 30px;
+            z-index: 10;
+            pointer-events: none;
+            animation: float 2s forwards;
+        }
+        
+        /* Progress Report Styles */
+        .progress-report {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .progress-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .progress-bar {
+            height: 16px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+        
+        .difficulty-list {
+            list-style-type: none;
+            padding: 0;
+            font-size: 13px;
+        }
+        
+        .difficulty-list li {
+            padding: 6px;
+            margin: 4px 0;
+            background: #f0f7ff;
+            border-radius: 6px;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        /* Updated Certificate Styles */
+        .certificate-updated {
+            background: linear-gradient(135deg, #fff9e6, #fff);
+            border: 20px solid transparent;
+            border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect x='0' y='0' width='100' height='100' fill='%23ff6b6b'/%3E%3C/svg%3E") 30 round;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .certificate-title {
+            font-size: 36px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #ffe66d;
+        }
+        
+        .certificate-text {
+            font-size: 18px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .certificate-signature {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .signature-box {
+            width: 45%;
+        }
+        
+        .signature-name {
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        
+        .signature-title {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .center-name {
+            font-weight: bold;
+            margin-top: 30px;
+            font-size: 20px;
+            color: #1a535c;
+        }
+        
+        .certificate-date {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .instructions {
+            background: #ffeaa7;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+            color: #1a535c;
+            border: 2px dashed #ff9f43;
+        }
+        
+        .user-info {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4ecdc4;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 5;
+        }
+        
+        .question-counter {
+            background: #ff6b6b;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .word-image {
+                width: 120px;
+                height: 120px;
+                font-size: 60px;
+            }
+            
+            .blank {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .option {
+                padding: 10px 15px;
+                font-size: 14px;
+                min-width: 100px;
+            }
+            
+            .btn {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            
+            .certificate-title {
+                font-size: 28px;
+            }
+            
+            .certificate-text {
+                font-size: 16px;
+            }
+            
+            .category-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+            
+            .auth-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .certificate-date {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .category-buttons {
+                gap: 5px;
+            }
+            
+            .category-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+            
+            .user-info {
+                top: 10px;
+                right: 10px;
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+            
+            .certificate-signature {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .signature-box {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+        
+        .fun-font {
+            font-family: 'Comic Sans MS', cursive;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Selection Section -->
+    <div class="container section active" id="auth-selection-section">
+        <div class="header">
+            <h1 class="fun-font">Math Adventure with Maharjan and family Fun Learning Center!</h1>
+            <div class="subtitle">Let's explore the amazing world of math! ➕➖✖️➗</div>
+        </div>
+        
+        <div class="instructions">
+            Ready to become a math superstar? Join us on an exciting math adventure!
+        </div>
+        
+        <div class="auth-options">
+            <button class="auth-btn" id="new-user-btn">New Explorer</button>
+            <button class="auth-btn" id="existing-user-btn">Returning Explorer</button>
+        </div>
+    </div>
+
+    <!-- Registration Section -->
+    <div class="container section" id="registration-section">
+        <div class="header">
+            <h1 class="fun-font">Join the Adventure!</h1>
+            <div class="subtitle">Create your explorer profile</div>
+        </div>
+        
+        <form id="registration-form">
+            <div class="form-group">
+                <label for="reg-name">Your Name:</label>
+                <input type="text" id="reg-name" required placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-username">Explorer Name:</label>
+                <input type="text" id="reg-username" required placeholder="Choose a cool username">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-password">Secret Code:</label>
+                <input type="password" id="reg-password" required placeholder="Create a secret code">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-age">Your Age:</label>
+                <input type="number" id="reg-age" required min="5" max="12" placeholder="How old are you?">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-grade">Your Grade:</label>
+                <select id="reg-grade" required>
+                    <option value="">Select your grade</option>
+                    <option value="1st Grade">1st Grade</option>
+                    <option value="2nd Grade">2nd Grade</option>
+                    <option value="3rd Grade">3rd Grade</option>
+                    <option value="4th Grade">4th Grade</option>
+                    <option value="5th Grade">5th Grade</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-hobby">Your Favorite Math Topic:</label>
+                <input type="text" id="reg-hobby" required placeholder="e.g., Addition, Geometry, Fractions">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Start Adventure!</button>
+            <button type="button" class="btn btn-secondary" id="back-to-auth">Back</button>
+        </form>
+    </div>
+
+    <!-- Login Section -->
+    <div class="container section" id="login-section">
+        <div class="header">
+            <h1 class="fun-font">Welcome Back Explorer!</h1>
+            <div class="subtitle">Continue your math adventure</div>
+        </div>
+        
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-username">Explorer Name:</label>
+                <input type="text" id="login-username" required placeholder="Enter your explorer name">
+            </div>
+            
+            <div class="form-group">
+                <label for="login-password">Secret Code:</label>
+                <input type="password" id="login-password" required placeholder="Enter your secret code">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Let's Play!</button>
+            <button type="button" class="btn btn-secondary" id="back-to-auth-from-login">Back</button>
+        </form>
+    </div>
+
+    <!-- Game Section -->
+    <div class="container section" id="game-section">
+        <div class="user-info">
+            <span id="user-display-name">Explorer</span>
+            <button class="btn btn-info" id="view-progress-btn">
+                <i class="fas fa-chart-line"></i>
+            </button>
+        </div>
+        
+        <div class="header">
+            <h1 class="fun-font">Math Adventure!</h1>
+            <div class="subtitle">Pick a math topic, read the information, then answer questions to test your knowledge!</div>
+        </div>
+        
+        <div class="category-buttons">
+            <button class="category-btn active" data-category="counting">Counting</button>
+            <button class="category-btn" data-category="addition">Addition</button>
+            <button class="category-btn" data-category="subtraction">Subtraction</button>
+            <button class="category-btn" data-category="shapes">Shapes</button>
+            <button class="category-btn" data-category="patterns">Patterns</button>
+            <button class="category-btn" data-category="money">Money</button>
+            <button class="category-btn" data-category="time">Time</button>
+            <button class="category-btn" data-category="measurement">Measurement</button>
+            <button class="category-btn" data-category="fractions">Fractions</button>
+            <button class="category-btn" data-category="multiplication">Multiplication</button>
+        </div>
+        
+        <div class="quiz-area">
+            <div id="question-image"></div>
+            <div id="reading-passage" class="reading-passage"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="options" id="options"></div>
+            <div class="question-counter" id="question-counter">Question: 1/10</div>
+        </div>
+        
+        <div class="controls">
+            <button id="sound-btn" class="btn btn-primary">🔊 Read Question</button>
+            <button id="finish-btn" class="btn btn-success">Finish Adventure</button>
+        </div>
+        
+        <div class="score">Score: <span id="score">0</span> | Questions: <span id="questions-count">0</span></div>
+    </div>
+
+    <!-- Progress Report Section -->
+    <div class="container section" id="progress-section">
+        <div class="header">
+            <h1 class="fun-font">Math Adventure Report</h1>
+            <div class="subtitle">See how you're doing on your math journey!</div>
+        </div>
+        
+        <div class="progress-report">
+            <h3>Overall Performance</h3>
+            <div class="progress-item">
+                <p>Questions Completed: <span id="progress-questions">0</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="questions-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="progress-item">
+                <p>Total Score: <span id="progress-score">0</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="score-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="progress-item">
+                <p>Accuracy: <span id="progress-accuracy">0%</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="accuracy-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <h3>Topics Mastered</h3>
+            <ul class="difficulty-list" id="topics-list">
+                <li>No data yet. Keep playing to see your progress!</li>
+            </ul>
+            
+            <h3>Recommendations</h3>
+            <p id="recommendations">Continue playing to receive personalized recommendations.</p>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="back-to-game-from-progress">Back to Game</button>
+            <button class="btn btn-success" id="view-certificate">View Certificate</button>
+        </div>
+    </div>
+
+    <!-- Certificate Section -->
+    <div class="container section" id="certificate-section">
+        <div class="certificate-updated" id="certificate">
+            <div class="certificate-date">Date: <span id="cert-date"></span></div>
+            
+            <div class="certificate-title">
+                CERTIFICATE OF MATH EXCELLENCE
+            </div>
+            
+            <div class="certificate-text">
+                This certificate is proudly awarded to<br>
+                <strong><span id="cert-name">Student Name</span></strong><br>
+                for outstanding performance in the Math Adventure with Maharjan and family Fun Learning Center.<br>
+                <br>
+                You successfully answered <span id="cert-questions">0</span> questions and earned <span id="cert-score">0</span> points!<br>
+                <br>
+                <em>"You're a math superstar! Keep up the great work!"</em>
+            </div>
+            
+            <div class="certificate-signature">
+                <div class="signature-box">
+                    <div class="signature-name">Ananda Maharjan</div>
+                    <div class="signature-title">CEO & Head of Operation</div>
+                </div>
+                <div class="signature-box">
+                    <div class="signature-name">Orayza Joy Ofilas-Maharjan</div>
+                    <div class="signature-title">Managing Director/Chair Person</div>
+                </div>
+            </div>
+            
+            <div class="center-name">
+                Maharjan and family Fun Learning Center
+            </div>
+        </div>
+        
+        <div class="controls" style="margin-top: 20px;">
+            <button id="print-btn" class="btn btn-primary"><i class="fas fa-print"></i> Print</button>
+            <button id="download-btn" class="btn btn-secondary"><i class="fas fa-download"></i> Save Certificate</button>
+            <button id="home-btn" class="btn btn-success"><i class="fas fa-home"></i> Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Expanded math question database with unlimited questions per category
+        const mathDatabase = {
+            counting: [
+                {
+                    type: "info",
+                    title: "Counting Basics",
+                    content: "Counting is the foundation of math. We count to know how many things there are. Let's count from 1 to 10: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10!",
+                    image: "🔢"
+                },
+                {
+                    type: "question",
+                    question: "How many apples are there? 🍎🍎🍎",
+                    options: ["2", "3", "4", "5"],
+                    correct: 1,
+                    image: "🍎"
+                },
+                {
+                    type: "question",
+                    question: "What number comes after 7?",
+                    options: ["6", "7", "8", "9"],
+                    correct: 2,
+                    image: "7"
+                },
+                {
+                    type: "question",
+                    question: "How many fingers am I holding up? ✌️",
+                    options: ["1", "2", "3", "4"],
+                    correct: 1,
+                    image: "✌️"
+                },
+                {
+                    type: "question",
+                    question: "Count the stars: ⭐⭐⭐⭐",
+                    options: ["3", "4", "5", "6"],
+                    correct: 1,
+                    image: "⭐⭐⭐⭐"
+                },
+                {
+                    type: "question",
+                    question: "What number comes before 5?",
+                    options: ["3", "4", "5", "6"],
+                    correct: 1,
+                    image: "5"
+                },
+                {
+                    type: "question",
+                    question: "How many ducks are there? 🦆🦆🦆🦆",
+                    options: ["2", "3", "4", "5"],
+                    correct: 2,
+                    image: "🦆"
+                },
+                {
+                    type: "question",
+                    question: "What is 2 more than 6?",
+                    options: ["7", "8", "9", "10"],
+                    correct: 1,
+                    image: "6"
+                },
+                {
+                    type: "question",
+                    question: "Count the triangles: 🔺🔺🔺",
+                    options: ["2", "3", "4", "5"],
+                    correct: 1,
+                    image: "🔺🔺🔺"
+                },
+                {
+                    type: "question",
+                    question: "What is 1 less than 10?",
+                    options: ["8", "9", "10", "11"],
+                    correct: 1,
+                    image: "10"
+                },
+                {
+                    type: "question",
+                    question: "How many hearts are there? ❤️❤️❤️❤️❤️",
+                    options: ["4", "5", "6", "7"],
+                    correct: 1,
+                    image: "❤️"
+                },
+                {
+                    type: "question",
+                    question: "What number is between 7 and 9?",
+                    options: ["6", "7", "8", "9"],
+                    correct: 2,
+                    image: "7-9"
+                },
+                {
+                    type: "question",
+                    question: "Count the circles: 🔵🔵🔵🔵",
+                    options: ["3", "4", "5", "6"],
+                    correct: 1,
+                    image: "🔵"
+                },
+                {
+                    type: "question",
+                    question: "What is 3 more than 4?",
+                    options: ["6", "7", "8", "9"],
+                    correct: 1,
+                    image: "4"
+                },
+                {
+                    type: "question",
+                    question: "How many squares are there? 🔳🔳🔳",
+                    options: ["2", "3", "4", "5"],
+                    correct: 1,
+                    image: "🔳"
+                }
+            ],
+            addition: [
+                {
+                    type: "info",
+                    title: "Addition Basics",
+                    content: "Addition is combining two or more numbers to find their total. The '+' sign is used for addition. For example, 2 + 3 = 5.",
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "What is 5 + 7?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 2,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "If you have 8 apples and get 4 more, how many apples do you have?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 2,
+                    image: "🍎"
+                },
+                {
+                    type: "question",
+                    question: "What is 9 + 6?",
+                    options: ["14", "15", "16", "17"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "What is 3 + 8?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "If you have 5 pencils and your friend gives you 7 more, how many do you have?",
+                    options: ["11", "12", "13", "14"],
+                    correct: 1,
+                    image: "✏️"
+                },
+                {
+                    type: "question",
+                    question: "What is 6 + 9?",
+                    options: ["14", "15", "16", "17"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "What is 4 + 12?",
+                    options: ["15", "16", "17", "18"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "If you have 10 stickers and buy 5 more, how many stickers do you have?",
+                    options: ["14", "15", "16", "17"],
+                    correct: 1,
+                    image: "⭐"
+                },
+                {
+                    type: "question",
+                    question: "What is 7 + 8?",
+                    options: ["14", "15", "16", "17"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "What is 11 + 6?",
+                    options: ["16", "17", "18", "19"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "If you read 9 pages on Monday and 7 pages on Tuesday, how many pages did you read?",
+                    options: ["15", "16", "17", "18"],
+                    correct: 1,
+                    image: "📖"
+                },
+                {
+                    type: "question",
+                    question: "What is 8 + 13?",
+                    options: ["20", "21", "22", "23"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "What is 15 + 7?",
+                    options: ["21", "22", "23", "24"],
+                    correct: 1,
+                    image: "➕"
+                },
+                {
+                    type: "question",
+                    question: "If you have 16 marbles and find 9 more, how many marbles do you have?",
+                    options: ["24", "25", "26", "27"],
+                    correct: 1,
+                    image: "🔴"
+                }
+            ],
+            subtraction: [
+                {
+                    type: "info",
+                    title: "Subtraction Basics",
+                    content: "Subtraction is taking away one number from another. The '-' sign is used for subtraction. For example, 5 - 2 = 3.",
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "What is 15 - 8?",
+                    options: ["6", "7", "8", "9"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "If you have 12 cookies and eat 5, how many are left?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 2,
+                    image: "🍪"
+                },
+                {
+                    type: "question",
+                    question: "What is 20 - 13?",
+                    options: ["6", "7", "8", "9"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "What is 18 - 9?",
+                    options: ["7", "8", "9", "10"],
+                    correct: 2,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "If you have 17 balloons and 8 pop, how many are left?",
+                    options: ["8", "9", "10", "11"],
+                    correct: 1,
+                    image: "🎈"
+                },
+                {
+                    type: "question",
+                    question: "What is 14 - 6?",
+                    options: ["7", "8", "9", "10"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "What is 16 - 7?",
+                    options: ["8", "9", "10", "11"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "If you have 20 stickers and give away 12, how many do you have left?",
+                    options: ["7", "8", "9", "10"],
+                    correct: 1,
+                    image: "⭐"
+                },
+                {
+                    type: "question",
+                    question: "What is 22 - 13?",
+                    options: ["8", "9", "10", "11"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "What is 25 - 16?",
+                    options: ["8", "9", "10", "11"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "If you have 30 crayons and lose 14, how many do you have left?",
+                    options: ["15", "16", "17", "18"],
+                    correct: 1,
+                    image: "🖍️"
+                },
+                {
+                    type: "question",
+                    question: "What is 27 - 18?",
+                    options: ["8", "9", "10", "11"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "What is 32 - 19?",
+                    options: ["12", "13", "14", "15"],
+                    correct: 1,
+                    image: "➖"
+                },
+                {
+                    type: "question",
+                    question: "If you have 40 pieces of candy and eat 23, how many are left?",
+                    options: ["16", "17", "18", "19"],
+                    correct: 1,
+                    image: "🍬"
+                }
+            ],
+            shapes: [
+                {
+                    type: "info",
+                    title: "Shapes Basics",
+                    content: "Shapes are all around us! A circle is round, a square has 4 equal sides, a triangle has 3 sides, and a rectangle has 4 sides with opposite sides equal.",
+                    image: "🔺"
+                },
+                {
+                    type: "question",
+                    question: "How many sides does a triangle have?",
+                    options: ["2", "3", "4", "5"],
+                    correct: 1,
+                    image: "🔺"
+                },
+                {
+                    type: "question",
+                    question: "Which shape has 4 equal sides?",
+                    options: ["Rectangle", "Circle", "Square", "Triangle"],
+                    correct: 2,
+                    image: "🔷"
+                },
+                {
+                    type: "question",
+                    question: "What shape is a wheel?",
+                    options: ["Square", "Triangle", "Circle", "Rectangle"],
+                    correct: 2,
+                    image: "🔴"
+                },
+                {
+                    type: "question",
+                    question: "How many sides does a pentagon have?",
+                    options: ["4", "5", "6", "7"],
+                    correct: 1,
+                    image: "🔷"
+                },
+                {
+                    type: "question",
+                    question: "Which shape has 3 sides?",
+                    options: ["Square", "Circle", "Triangle", "Rectangle"],
+                    correct: 2,
+                    image: "🔺"
+                },
+                {
+                    type: "question",
+                    question: "What shape is a door usually?",
+                    options: ["Triangle", "Circle", "Square", "Rectangle"],
+                    correct: 3,
+                    image: "🚪"
+                },
+                {
+                    type: "question",
+                    question: "How many sides does a hexagon have?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 1,
+                    image: "🔷"
+                },
+                {
+                    type: "question",
+                    question: "Which shape has no sides?",
+                    options: ["Square", "Triangle", "Circle", "Rectangle"],
+                    correct: 2,
+                    image: "🔴"
+                },
+                {
+                    type: "question",
+                    question: "What shape is a stop sign?",
+                    options: ["Square", "Circle", "Octagon", "Triangle"],
+                    correct: 2,
+                    image: "🛑"
+                },
+                {
+                    type: "question",
+                    question: "How many sides does an octagon have?",
+                    options: ["6", "7", "8", "9"],
+                    correct: 2,
+                    image: "🔷"
+                },
+                {
+                    type: "question",
+                    question: "Which shape has 2 long sides and 2 short sides?",
+                    options: ["Square", "Circle", "Triangle", "Rectangle"],
+                    correct: 3,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "What shape is a pyramid?",
+                    options: ["Square", "Triangle", "Circle", "Rectangle"],
+                    correct: 1,
+                    image: "🔺"
+                },
+                {
+                    type: "question",
+                    question: "How many sides does a heptagon have?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 2,
+                    image: "🔷"
+                },
+                {
+                    type: "question",
+                    question: "Which shape has all points the same distance from the center?",
+                    options: ["Square", "Triangle", "Circle", "Rectangle"],
+                    correct: 2,
+                    image: "🔴"
+                }
+            ],
+            patterns: [
+                {
+                    type: "info",
+                    title: "Pattern Basics",
+                    content: "Patterns are sequences that repeat in a predictable way. Look for what comes next in patterns like: 🔴🔵🔴🔵...",
+                    image: "🔄"
+                },
+                {
+                    type: "question",
+                    question: "What comes next? 🔺🔺🔶 🔺🔺🔶 🔺🔺?",
+                    options: ["🔺", "🔶", "🔷", "🔴"],
+                    correct: 1,
+                    image: "🔄"
+                },
+                {
+                    type: "question",
+                    question: "Complete the pattern: 2, 4, 6, 8, ?",
+                    options: ["9", "10", "12", "14"],
+                    correct: 1,
+                    image: "🔢"
+                },
+                {
+                    type: "question",
+                    question: "What is missing? A, B, C, A, B, ?",
+                    options: ["A", "B", "C", "D"],
+                    correct: 2,
+                    image: "🔤"
+                },
+                {
+                    type: "question",
+                    question: "What comes next? 🔴🟢🔴🟢🔴?",
+                    options: ["🔴", "🟢", "🔵", "🟡"],
+                    correct: 1,
+                    image: "🔄"
+                },
+                {
+                    type: "question",
+                    question: "Complete the pattern: 5, 10, 15, 20, ?",
+                    options: ["22", "25", "30", "35"],
+                    correct: 1,
+                    image: "🔢"
+                },
+                {
+                    type: "question",
+                    question: "What is missing? 🟦🟦🟥 🟦🟦🟥 🟦🟦?",
+                    options: ["🟦", "🟥", "🟩", "🟨"],
+                    correct: 1,
+                    image: "🔄"
+                },
+                {
+                    type: "question",
+                    question: "Complete the pattern: 3, 6, 9, 12, ?",
+                    options: ["13", "15", "16", "18"],
+                    correct: 1,
+                    image: "🔢"
+                },
+                {
+                    type: "question",
+                    question: "What comes next? 🔺🔺🔺🔻 🔺🔺🔺🔻 🔺🔺🔺?",
+                    options: ["🔺", "🔻", "🔶", "🔷"],
+                    correct: 1,
+                    image: "🔄"
+                },
+                {
+                    type: "question",
+                    question: "Complete the pattern: 10, 20, 30, 40, ?",
+                    options: ["45", "50", "55", "60"],
+                    correct: 1,
+                    image: "🔢"
+                },
+                {
+                    type: "question",
+                    question: "What is missing? A, C, E, G, ?",
+                    options: ["H", "I", "J", "K"],
+                    correct: 1,
+                    image: "🔤"
+                },
+                {
+                    type: "question",
+                    question: "What comes next? ⭐🌟⭐🌟⭐?",
+                    options: ["⭐", "🌟", "🔺", "🔷"],
+                    correct: 0,
+                    image: "🔄"
+                },
+                {
+                    type: "question",
+                    question: "Complete the pattern: 100, 90, 80, 70, ?",
+                    options: ["65", "60", "55", "50"],
+                    correct: 1,
+                    image: "🔢"
+                },
+                {
+                    type: "question",
+                    question: "What is missing? 🔵🔴🟢 🔵🔴🟢 🔵🔴?",
+                    options: ["🔵", "🔴", "🟢", "🟡"],
+                    correct: 2,
+                    image: "🔄"
+                },
+                {
+                    type: "question",
+                    question: "Complete the pattern: 2, 5, 8, 11, ?",
+                    options: ["12", "13", "14", "15"],
+                    correct: 2,
+                    image: "🔢"
+                }
+            ],
+            money: [
+                {
+                    type: "info",
+                    title: "Money Basics",
+                    content: "Money is what we use to buy things. Coins include pennies (1¢), nickels (5¢), dimes (10¢), and quarters (25¢). Dollars are paper money.",
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "How many cents is a quarter worth?",
+                    options: ["5¢", "10¢", "25¢", "50¢"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "If you have 2 dimes and 1 nickel, how much money do you have?",
+                    options: ["15¢", "20¢", "25¢", "30¢"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "Which is worth more?",
+                    options: ["5 nickels", "4 dimes", "2 quarters", "10 pennies"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "How many pennies make a dollar?",
+                    options: ["10", "50", "100", "200"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "If you have 3 quarters, how much money do you have?",
+                    options: ["50¢", "65¢", "75¢", "85¢"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "How many nickels make a dollar?",
+                    options: ["10", "20", "25", "50"],
+                    correct: 1,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "If you have 1 quarter, 2 dimes, and 1 nickel, how much money do you have?",
+                    options: ["40¢", "45¢", "50¢", "55¢"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "Which coin is worth 5 cents?",
+                    options: ["Penny", "Nickel", "Dime", "Quarter"],
+                    correct: 1,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "How many dimes make a dollar?",
+                    options: ["5", "10", "20", "25"],
+                    correct: 1,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "If you have 4 quarters, how much money do you have?",
+                    options: ["75¢", "$1.00", "$1.25", "$1.50"],
+                    correct: 1,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "Which is worth 10 cents?",
+                    options: ["Penny", "Nickel", "Dime", "Quarter"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "If you have 2 dollars and 3 quarters, how much money do you have?",
+                    options: ["$2.25", "$2.50", "$2.75", "$3.00"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "How many quarters make a dollar?",
+                    options: ["2", "3", "4", "5"],
+                    correct: 2,
+                    image: "💰"
+                },
+                {
+                    type: "question",
+                    question: "If you have 5 dimes and 3 nickels, how much money do you have?",
+                    options: ["60¢", "65¢", "70¢", "75¢"],
+                    correct: 1,
+                    image: "💰"
+                }
+            ],
+            time: [
+                {
+                    type: "info",
+                    title: "Time Basics",
+                    content: "Time helps us know when things happen. Clocks tell time. There are 60 minutes in an hour, 24 hours in a day, and 7 days in a week.",
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "How many minutes are in an hour?",
+                    options: ["30", "60", "90", "100"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "If it's 3:00 now, what time will it be in 2 hours?",
+                    options: ["4:00", "5:00", "6:00", "7:00"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "How many days are in a week?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 2,
+                    image: "📅"
+                },
+                {
+                    type: "question",
+                    question: "How many hours are in a day?",
+                    options: ["12", "24", "30", "60"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "If it's 8:00 AM, what time will it be in 3 hours?",
+                    options: ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "How many months are in a year?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 2,
+                    image: "📅"
+                },
+                {
+                    type: "question",
+                    question: "If it's 5:00 PM, what time was it 2 hours ago?",
+                    options: ["2:00 PM", "3:00 PM", "4:00 PM", "7:00 PM"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "How many seconds are in a minute?",
+                    options: ["30", "60", "90", "100"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "If it's 10:30 now, what time will it be in 45 minutes?",
+                    options: ["11:00", "11:15", "11:30", "11:45"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "How many days are in a year?",
+                    options: ["365", "366", "367", "368"],
+                    correct: 0,
+                    image: "📅"
+                },
+                {
+                    type: "question",
+                    question: "If it's 7:15 now, what time was it 30 minutes ago?",
+                    options: ["6:30", "6:45", "7:00", "7:45"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "How many weeks are in a year?",
+                    options: ["50", "51", "52", "53"],
+                    correct: 2,
+                    image: "📅"
+                },
+                {
+                    type: "question",
+                    question: "If it's 9:45 now, what time will it be in 20 minutes?",
+                    options: ["10:00", "10:05", "10:10", "10:15"],
+                    correct: 1,
+                    image: "⏰"
+                },
+                {
+                    type: "question",
+                    question: "How many days are in February during a leap year?",
+                    options: ["27", "28", "29", "30"],
+                    correct: 2,
+                    image: "📅"
+                },
+                {
+                    type: "question",
+                    question: "If it's 12:00 PM now, what time will it be in 6 hours?",
+                    options: ["4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"],
+                    correct: 2,
+                    image: "⏰"
+                }
+            ],
+            measurement: [
+                {
+                    type: "info",
+                    title: "Measurement Basics",
+                    content: "Measurement helps us understand size, length, weight, and volume. We use rulers to measure length, scales to measure weight, and cups to measure volume.",
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "Which is longer?",
+                    options: ["1 foot", "10 inches", "They are equal", "Cannot compare"],
+                    correct: 0,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "How many inches are in a foot?",
+                    options: ["10", "12", "14", "16"],
+                    correct: 1,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "Which is heavier: a pound of feathers or a pound of bricks?",
+                    options: ["Feathers", "Bricks", "They weigh the same", "Cannot compare"],
+                    correct: 2,
+                    image: "⚖️"
+                },
+                {
+                    type: "question",
+                    question: "How many centimeters are in a meter?",
+                    options: ["10", "50", "100", "1000"],
+                    correct: 2,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "Which is longer: a yard or a meter?",
+                    options: ["Yard", "Meter", "They are almost the same", "Cannot compare"],
+                    correct: 2,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "How many ounces are in a pound?",
+                    options: ["8", "12", "16", "20"],
+                    correct: 2,
+                    image: "⚖️"
+                },
+                {
+                    type: "question",
+                    question: "Which is more: 1 cup or 8 fluid ounces?",
+                    options: ["1 cup", "8 fluid ounces", "They are equal", "Cannot compare"],
+                    correct: 2,
+                    image: "🥛"
+                },
+                {
+                    type: "question",
+                    question: "How many feet are in a yard?",
+                    options: ["2", "3", "4", "5"],
+                    correct: 1,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "Which is heavier: 16 ounces or 1 pound?",
+                    options: ["16 ounces", "1 pound", "They are equal", "Cannot compare"],
+                    correct: 2,
+                    image: "⚖️"
+                },
+                {
+                    type: "question",
+                    question: "How many millimeters are in a centimeter?",
+                    options: ["5", "10", "15", "20"],
+                    correct: 1,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "Which is longer: 12 inches or 1 foot?",
+                    options: ["12 inches", "1 foot", "They are equal", "Cannot compare"],
+                    correct: 2,
+                    image: "📏"
+                },
+                {
+                    type: "question",
+                    question: "How many cups are in a pint?",
+                    options: ["1", "2", "3", "4"],
+                    correct: 1,
+                    image: "🥛"
+                },
+                {
+                    type: "question",
+                    question: "Which is more: 2 cups or 1 pint?",
+                    options: ["2 cups", "1 pint", "They are equal", "Cannot compare"],
+                    correct: 2,
+                    image: "🥛"
+                },
+                {
+                    type: "question",
+                    question: "How many pints are in a quart?",
+                    options: ["1", "2", "3", "4"],
+                    correct: 1,
+                    image: "🥛"
+                },
+                {
+                    type: "question",
+                    question: "Which is heavier: 2 pounds or 32 ounces?",
+                    options: ["2 pounds", "32 ounces", "They are equal", "Cannot compare"],
+                    correct: 2,
+                    image: "⚖️"
+                }
+            ],
+            fractions: [
+                {
+                    type: "info",
+                    title: "Fractions Basics",
+                    content: "A fraction represents a part of a whole. The top number is the numerator, and the bottom is the denominator. For example, ½ means 1 part out of 2 equal parts.",
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "What fraction of the circle is shaded if half is shaded?",
+                    options: ["¼", "⅓", "½", "¾"],
+                    correct: 2,
+                    image: "🔴"
+                },
+                {
+                    type: "question",
+                    question: "Which fraction is greater: ¼ or ⅓?",
+                    options: ["¼", "⅓", "They are equal", "Cannot compare"],
+                    correct: 1,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "If a pizza is cut into 8 equal slices and you eat 3, what fraction did you eat?",
+                    options: ["⅜", "⅝", "¾", "⅓"],
+                    correct: 0,
+                    image: "🍕"
+                },
+                {
+                    type: "question",
+                    question: "What is ½ + ¼?",
+                    options: ["⅓", "⅔", "¾", "⅘"],
+                    correct: 2,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "Which fraction is equal to ½?",
+                    options: ["¼", "⅓", "⅖", "2/4"],
+                    correct: 3,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "If you have ⅔ of a cake and eat ½ of it, how much is left?",
+                    options: ["⅓", "¼", "½", "⅙"],
+                    correct: 0,
+                    image: "🍰"
+                },
+                {
+                    type: "question",
+                    question: "What is ¼ + ¼?",
+                    options: ["⅛", "¼", "½", "¾"],
+                    correct: 2,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "Which is larger: ¾ or ⅘?",
+                    options: ["¾", "⅘", "They are equal", "Cannot compare"],
+                    correct: 1,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "What is ½ of 10?",
+                    options: ["3", "4", "5", "6"],
+                    correct: 2,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "If a rectangle is divided into 5 equal parts and 2 are shaded, what fraction is shaded?",
+                    options: ["⅖", "⅗", "⅕", "2/3"],
+                    correct: 0,
+                    image: "🔲"
+                },
+                {
+                    type: "question",
+                    question: "What is ⅓ + ⅓?",
+                    options: ["⅓", "⅔", "¾", "1/6"],
+                    correct: 1,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "Which is smaller: ¼ or ⅕?",
+                    options: ["¼", "⅕", "They are equal", "Cannot compare"],
+                    correct: 1,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "What is ¾ of 12?",
+                    options: ["6", "8", "9", "10"],
+                    correct: 2,
+                    image: "½"
+                },
+                {
+                    type: "question",
+                    question: "If you have ½ of a pizza and your friend has ¼, how much do you have together?",
+                    options: ["½", "⅔", "¾", "⅘"],
+                    correct: 2,
+                    image: "🍕"
+                },
+                {
+                    type: "question",
+                    question: "What is ⅔ - ⅓?",
+                    options: ["⅓", "½", "¼", "⅔"],
+                    correct: 0,
+                    image: "½"
+                }
+            ],
+            multiplication: [
+                {
+                    type: "info",
+                    title: "Multiplication Basics",
+                    content: "Multiplication is repeated addition. The '×' sign is used for multiplication. For example, 3 × 4 = 3 + 3 + 3 + 3 = 12.",
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "What is 4 × 6?",
+                    options: ["20", "22", "24", "26"],
+                    correct: 2,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "If each box has 5 pencils and there are 4 boxes, how many pencils are there?",
+                    options: ["15", "18", "20", "25"],
+                    correct: 2,
+                    image: "✏️"
+                },
+                {
+                    type: "question",
+                    question: "What is 7 × 3?",
+                    options: ["18", "20", "21", "24"],
+                    correct: 2,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "What is 8 × 5?",
+                    options: ["35", "40", "45", "50"],
+                    correct: 1,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "If there are 6 rows of chairs with 7 chairs in each row, how many chairs are there?",
+                    options: ["35", "42", "49", "56"],
+                    correct: 1,
+                    image: "💺"
+                },
+                {
+                    type: "question",
+                    question: "What is 9 × 4?",
+                    options: ["32", "36", "40", "45"],
+                    correct: 1,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "What is 6 × 8?",
+                    options: ["42", "48", "54", "56"],
+                    correct: 1,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "If each car has 4 wheels, how many wheels do 7 cars have?",
+                    options: ["24", "26", "28", "30"],
+                    correct: 2,
+                    image: "🚗"
+                },
+                {
+                    type: "question",
+                    question: "What is 5 × 9?",
+                    options: ["40", "45", "50", "55"],
+                    correct: 1,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "What is 7 × 7?",
+                    options: ["42", "47", "49", "56"],
+                    correct: 2,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "If each student needs 3 sheets of paper, how many sheets do 10 students need?",
+                    options: ["25", "28", "30", "35"],
+                    correct: 2,
+                    image: "📄"
+                },
+                {
+                    type: "question",
+                    question: "What is 8 × 9?",
+                    options: ["64", "70", "72", "78"],
+                    correct: 2,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "What is 6 × 12?",
+                    options: ["66", "68", "72", "78"],
+                    correct: 2,
+                    image: "✖️"
+                },
+                {
+                    type: "question",
+                    question: "If each basket holds 8 apples, how many apples can 9 baskets hold?",
+                    options: ["64", "70", "72", "78"],
+                    correct: 2,
+                    image: "🍎"
+                },
+                {
+                    type: "question",
+                    question: "What is 11 × 5?",
+                    options: ["50", "55", "60", "65"],
+                    correct: 1,
+                    image: "✖️"
+                }
+            ]
+        };
+
+        // Encouraging messages arrays
+        const correctMessages = [
+            "Awesome!",
+            "Great job!",
+            "Perfect!",
+            "Excellent!",
+            "Well done!"
+        ];
+        
+        const tryAgainMessages = [
+            "Oops! Try again!",
+            "Almost!",
+            "Not quite!",
+            "Keep trying!",
+            "Give it another shot!"
+        ];
+
+        // Game state variables
+        let currentCategory = "counting";
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let questionsCompleted = 0;
+        let autoCheckEnabled = true;
+        let currentUser = null;
+        let userData = {};
+        let currentSpeech = null;
+        let totalQuestionsInCategory = 0;
+        
+        // DOM elements
+        const authSelectionSection = document.getElementById('auth-selection-section');
+        const registrationSection = document.getElementById('registration-section');
+        const loginSection = document.getElementById('login-section');
+        const gameSection = document.getElementById('game-section');
+        const progressSection = document.getElementById('progress-section');
+        const certificateSection = document.getElementById('certificate-section');
+        const questionImageEl = document.getElementById('question-image');
+        const readingPassageEl = document.getElementById('reading-passage');
+        const optionsEl = document.getElementById('options');
+        const feedbackEl = document.getElementById('feedback');
+        const scoreEl = document.getElementById('score');
+        const questionsCountEl = document.getElementById('questions-count');
+        const questionCounterEl = document.getElementById('question-counter');
+        const soundBtn = document.getElementById('sound-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const registrationForm = document.getElementById('registration-form');
+        const loginForm = document.getElementById('login-form');
+        const certNameEl = document.getElementById('cert-name');
+        const certQuestionsEl = document.getElementById('cert-questions');
+        const certScoreEl = document.getElementById('cert-score');
+        const certDateEl = document.getElementById('cert-date');
+        const printBtn = document.getElementById('print-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const homeBtn = document.getElementById('home-btn');
+        const newUserBtn = document.getElementById('new-user-btn');
+        const existingUserBtn = document.getElementById('existing-user-btn');
+        const backToAuthBtn = document.getElementById('back-to-auth');
+        const backToAuthFromLoginBtn = document.getElementById('back-to-auth-from-login');
+        const viewProgressBtn = document.getElementById('view-progress-btn');
+        const backToGameFromProgressBtn = document.getElementById('back-to-game-from-progress');
+        const viewCertificateBtn = document.getElementById('view-certificate');
+        const userDisplayName = document.getElementById('user-display-name');
+        
+        // Progress report elements
+        const progressQuestionsEl = document.getElementById('progress-questions');
+        const progressScoreEl = document.getElementById('progress-score');
+        const progressAccuracyEl = document.getElementById('progress-accuracy');
+        const questionsProgressEl = document.getElementById('questions-progress');
+        const scoreProgressEl = document.getElementById('score-progress');
+        const accuracyProgressEl = document.getElementById('accuracy-progress');
+        const topicsListEl = document.getElementById('topics-list');
+        const recommendationsEl = document.getElementById('recommendations');
+        
+        // Initialize the game
+        function initGame() {
+            // Load user data from localStorage
+            loadUserData();
+            
+            // Set up event listeners
+            soundBtn.addEventListener('click', readQuestion);
+            finishBtn.addEventListener('click', finishGame);
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.category;
+                    currentQuestionIndex = 0;
+                    loadQuestion();
+                });
+            });
+            
+            registrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerUser();
+            });
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                loginUser();
+            });
+            
+            newUserBtn.addEventListener('click', () => {
+                showSection(registrationSection);
+            });
+            
+            existingUserBtn.addEventListener('click', () => {
+                showSection(loginSection);
+            });
+            
+            backToAuthBtn.addEventListener('click', () => {
+                showSection(authSelectionSection);
+            });
+            
+            backToAuthFromLoginBtn.addEventListener('click', () => {
+                showSection(authSelectionSection);
+            });
+            
+            viewProgressBtn.addEventListener('click', () => {
+                updateProgressReport();
+                showSection(progressSection);
+            });
+            
+            backToGameFromProgressBtn.addEventListener('click', () => {
+                showSection(gameSection);
+            });
+            
+            viewCertificateBtn.addEventListener('click', () => {
+                showSection(certificateSection);
+            });
+            
+            printBtn.addEventListener('click', printCertificate);
+            downloadBtn.addEventListener('click', downloadCertificate);
+            homeBtn.addEventListener('click', goToHome);
+            
+            // Set certificate date
+            const today = new Date();
+            certDateEl.textContent = today.toLocaleDateString();
+        }
+        
+        // Load user data from localStorage
+        function loadUserData() {
+            const data = localStorage.getItem('mathQuizUsers');
+            if (data) {
+                userData = JSON.parse(data);
+            } else {
+                userData = {};
+            }
+        }
+        
+        // Save user data to localStorage
+        function saveUserData() {
+            localStorage.setItem('mathQuizUsers', JSON.stringify(userData));
+        }
+        
+        // Show a specific section
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            section.classList.add('active');
+        }
+        
+        // Register a new user
+        function registerUser() {
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const name = document.getElementById('reg-name').value;
+            const age = document.getElementById('reg-age').value;
+            const grade = document.getElementById('reg-grade').value;
+            const hobby = document.getElementById('reg-hobby').value;
+            
+            // Check if username already exists
+            if (userData[username]) {
+                alert('Username already exists. Please choose a different one.');
+                return;
+            }
+            
+            // Create user object
+            userData[username] = {
+                password: password,
+                name: name,
+                age: age,
+                grade: grade,
+                hobby: hobby,
+                progress: {
+                    totalScore: 0,
+                    questionsCompleted: 0,
+                    questionsAttempted: 0,
+                    accuracy: 0,
+                    difficultTopics: {},
+                    categoryPerformance: {}
+                }
+            };
+            
+            // Save user data
+            saveUserData();
+            
+            // Log the user in
+            loginUser(username, password);
+        }
+        
+        // Login user
+        function loginUser(username, password) {
+            if (!username || !password) {
+                username = document.getElementById('login-username').value;
+                password = document.getElementById('login-password').value;
+            }
+            
+            // Check if user exists
+            if (!userData[username]) {
+                alert('Username not found. Please check your username or register as a new user.');
+                return;
+            }
+            
+            // Check password
+            if (userData[username].password !== password) {
+                alert('Incorrect password. Please try again.');
+                return;
+            }
+            
+            // Set current user
+            currentUser = username;
+            userDisplayName.textContent = userData[username].name;
+            
+            // Show game section
+            showSection(gameSection);
+            
+            // Start the game
+            loadQuestion();
+        }
+        
+        // Load the current question
+        function loadQuestion() {
+            const categoryQuestions = mathDatabase[currentCategory];
+            if (!categoryQuestions) {
+                feedbackEl.textContent = "No questions available for this category.";
+                return;
+            }
+            
+            // Count total questions in this category (excluding info screens)
+            totalQuestionsInCategory = categoryQuestions.filter(q => q.type === "question").length;
+            
+            // Update question counter
+            questionCounterEl.textContent = `Question: ${currentQuestionIndex + 1}/${totalQuestionsInCategory}`;
+            
+            const questionData = categoryQuestions[currentQuestionIndex];
+            
+            // Clear previous content
+            questionImageEl.innerHTML = '';
+            readingPassageEl.innerHTML = '';
+            optionsEl.innerHTML = '';
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'feedback';
+            
+            if (questionData.type === "info") {
+                // Display informational content
+                questionImageEl.innerHTML = `<div class="word-image">${questionData.image}</div>`;
+                readingPassageEl.innerHTML = `<h3>${questionData.title}</h3><p>${questionData.content}</p>`;
+                
+                // Add a continue button
+                const continueBtn = document.createElement('button');
+                continueBtn.className = 'btn btn-primary';
+                continueBtn.textContent = 'Continue to Questions';
+                continueBtn.addEventListener('click', () => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                });
+                optionsEl.appendChild(continueBtn);
+                
+                // Hide sound button for info screens
+                soundBtn.style.display = 'none';
+            } else {
+                // Display question
+                questionImageEl.innerHTML = `<div class="word-image">${questionData.image}</div>`;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = questionData.question;
+                readingPassageEl.appendChild(questionText);
+                
+                // Create options
+                questionData.options.forEach((option, index) => {
+                    const optionBtn = document.createElement('button');
+                    optionBtn.className = 'option';
+                    optionBtn.textContent = option;
+                    optionBtn.addEventListener('click', () => checkAnswer(index === questionData.correct, optionBtn, questionData));
+                    optionsEl.appendChild(optionBtn);
+                });
+                
+                // Show sound button for questions
+                soundBtn.style.display = 'inline-block';
+            }
+        }
+        
+        // Read question aloud
+        function readQuestion() {
+            // Stop any ongoing speech
+            if (currentSpeech) {
+                window.speechSynthesis.cancel();
+            }
+            
+            const categoryQuestions = mathDatabase[currentCategory];
+            const questionData = categoryQuestions[currentQuestionIndex];
+            
+            if (questionData.type === "question") {
+                const speech = new SpeechSynthesisUtterance(questionData.question);
+                speech.rate = 0.9;
+                speech.pitch = 1.1;
+                window.speechSynthesis.speak(speech);
+                currentSpeech = speech;
+            }
+        }
+        
+        // Check answer
+        function checkAnswer(isCorrect, optionBtn, questionData) {
+            const options = optionsEl.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                opt.disabled = true;
+            });
+            
+            if (isCorrect) {
+                optionBtn.classList.add('correct');
+                const randomMessage = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+                feedbackEl.textContent = randomMessage;
+                feedbackEl.className = "feedback correct";
+                
+                // Add to score
+                score += 10;
+                questionsCompleted++;
+                updateScore();
+                
+                // Update user progress
+                updateUserProgress(true);
+                
+                // Create celebration effect
+                createCelebration();
+                
+                // Move to next question after delay
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    
+                    // Check if we've reached the end of questions for this category
+                    if (currentQuestionIndex >= mathDatabase[currentCategory].length) {
+                        // If we've reached the end, go back to the first question
+                        currentQuestionIndex = 0;
+                    }
+                    
+                    loadQuestion();
+                }, 2000);
+            } else {
+                optionBtn.classList.add('incorrect');
+                const randomMessage = tryAgainMessages[Math.floor(Math.random() * tryAgainMessages.length)];
+                feedbackEl.textContent = randomMessage;
+                feedbackEl.className = "feedback incorrect";
+                
+                // Update user progress
+                updateUserProgress(false);
+                
+                // Highlight correct answer
+                options[questionData.correct].classList.add('correct');
+                
+                // Reload the same question after delay (don't increment currentQuestionIndex)
+                setTimeout(() => {
+                    loadQuestion();
+                }, 2000);
+            }
+        }
+        
+        // Update user progress
+        function updateUserProgress(correct) {
+            if (!currentUser) return;
+            
+            const user = userData[currentUser];
+            user.progress.questionsAttempted++;
+            
+            if (correct) {
+                user.progress.questionsCompleted++;
+                user.progress.totalScore += 10;
+            } else {
+                // Track difficult topics
+                if (!user.progress.difficultTopics[currentCategory]) {
+                    user.progress.difficultTopics[currentCategory] = 0;
+                }
+                user.progress.difficultTopics[currentCategory]++;
+            }
+            
+            // Update accuracy
+            user.progress.accuracy = Math.round((user.progress.questionsCompleted / user.progress.questionsAttempted) * 100);
+            
+            // Update category performance
+            if (!user.progress.categoryPerformance[currentCategory]) {
+                user.progress.categoryPerformance[currentCategory] = {
+                    correct: 0,
+                    attempted: 0
+                };
+            }
+            
+            user.progress.categoryPerformance[currentCategory].attempted++;
+            if (correct) {
+                user.progress.categoryPerformance[currentCategory].correct++;
+            }
+            
+            // Save updated data
+            saveUserData();
+        }
+        
+        // Create celebration effect
+        function createCelebration() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const celebration = document.createElement('div');
+                    celebration.className = 'celebration';
+                    celebration.textContent = ['⭐', '🎉', '🎈', '👍', '👏'][Math.floor(Math.random() * 5)];
+                    celebration.style.left = Math.random() * 80 + 10 + '%';
+                    celebration.style.top = '50%';
+                    document.querySelector('.container').appendChild(celebration);
+                    
+                    // Remove element after animation completes
+                    setTimeout(() => {
+                        celebration.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+        
+        // Update score display
+        function updateScore() {
+            scoreEl.textContent = score;
+            questionsCountEl.textContent = questionsCompleted;
+        }
+        
+        // Finish game and show progress report
+        function finishGame() {
+            // Update certificate
+            certNameEl.textContent = userData[currentUser].name;
+            certQuestionsEl.textContent = questionsCompleted;
+            certScoreEl.textContent = score;
+            
+            updateProgressReport();
+            showSection(progressSection);
+        }
+        
+        // Update progress report
+        function updateProgressReport() {
+            if (!currentUser) return;
+            
+            const user = userData[currentUser];
+            const progress = user.progress;
+            
+            // Update stats
+            progressQuestionsEl.textContent = progress.questionsCompleted;
+            progressScoreEl.textContent = progress.totalScore;
+            progressAccuracyEl.textContent = progress.accuracy + '%';
+            
+            // Update progress bars
+            questionsProgressEl.style.width = Math.min(progress.questionsCompleted * 5, 100) + '%';
+            scoreProgressEl.style.width = Math.min(progress.totalScore / 10, 100) + '%';
+            accuracyProgressEl.style.width = progress.accuracy + '%';
+            
+            // Update topics list
+            topicsListEl.innerHTML = '';
+            const topics = Object.entries(progress.categoryPerformance);
+            
+            if (topics.length === 0) {
+                topicsListEl.innerHTML = '<li>No topics mastered yet. Keep playing!</li>';
+            } else {
+                topics.forEach(([topic, data]) => {
+                    const accuracy = Math.round((data.correct / data.attempted) * 100);
+                    const li = document.createElement('li');
+                    li.textContent = `${topic}: ${accuracy}% accuracy`;
+                    topicsListEl.appendChild(li);
+                });
+            }
+            
+            // Update recommendations
+            let recommendations = '';
+            
+            if (progress.questionsCompleted < 10) {
+                recommendations = 'Keep exploring! Try to complete at least 10 questions.';
+            } else if (progress.accuracy < 70) {
+                recommendations = 'Focus on understanding the concepts. Take your time with each question.';
+            } else {
+                // Find weakest category
+                let weakestCategory = '';
+                let lowestAccuracy = 100;
+                
+                for (const [category, data] of Object.entries(progress.categoryPerformance)) {
+                    const accuracy = Math.round((data.correct / data.attempted) * 100);
+                    if (accuracy < lowestAccuracy) {
+                        lowestAccuracy = accuracy;
+                        weakestCategory = category;
+                    }
+                }
+                
+                if (weakestCategory) {
+                    recommendations = `Try practicing more ${weakestCategory} topics. Your accuracy there is ${lowestAccuracy}%.`;
+                } else {
+                    recommendations = 'You\'re doing great! Keep up the good work.';
+                }
+            }
+            
+            recommendationsEl.textContent = recommendations;
+        }
+        
+        // Print certificate
+        function printCertificate() {
+            window.print();
+        }
+        
+        // Download certificate as image
+        function downloadCertificate() {
+            html2canvas(document.getElementById('certificate')).then(function(canvas) {
+                const link = document.createElement('a');
+                link.download = 'math-certificate.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+        
+        // Go back to home
+        function goToHome() {
+            showSection(authSelectionSection);
+            
+            // Reset game
+            score = 0;
+            questionsCompleted = 0;
+            updateScore();
+        }
+        
+        // Initialize the game when the page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
